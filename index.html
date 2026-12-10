@@ -12,13 +12,26 @@
   <!-- 尽早确定语言，避免英文访客先看到中文再闪一下 -->
   <script>
     (function () {
-      var lang = 'zh';
+      // 优先级：1) URL ?lang=en|zh  2) 访客点过切换按钮记住的 swa-lang  3) 浏览器首选语言（zh* 中文，其他英文）  4) 英文
+      var lang = null;
       try {
         var q = new URLSearchParams(location.search).get('lang');
-        var s = localStorage.getItem('swa-lang');
         if (q === 'en' || q === 'zh') lang = q;
-        else if (s === 'en' || s === 'zh') lang = s;
       } catch (e) {}
+      if (!lang) {
+        try {
+          var s = localStorage.getItem('swa-lang');
+          if (s === 'en' || s === 'zh') lang = s;
+        } catch (e) {}
+      }
+      if (!lang) {
+        var browser = '';
+        try {
+          browser = (navigator.languages && navigator.languages.length && navigator.languages[0]) || navigator.language || '';
+        } catch (e) {}
+        if (browser) lang = String(browser).toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+      }
+      if (!lang) lang = 'en';
       document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
       document.documentElement.setAttribute('data-lang', lang);
       if (lang === 'en') document.documentElement.classList.add('i18n-pending');
@@ -437,21 +450,21 @@
 
         <ul class="client-grid">
           <!-- COPY: client-list -->
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">Grok Build / Cursor</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">Claude Desktop</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">Codex CLI</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.codexIde">Codex IDE 扩展</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.doubao">豆包工作</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.qwen">千问办公桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">DeepSeek Harness</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.kimi">Kimi Code 桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.minimax">MiniMax Code 桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.antigravity">谷歌 Antigravity</span><span class="client-note" data-i18n="clients.antigravityNote">桌面 App、IDE、命令行</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">VS Code + GitHub Copilot</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">Claude Code</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">Gemini CLI</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name">TRAE</span><span class="client-note" data-i18n="clients.traeNote">运行环境选 Local</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
-          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><span class="client-name" data-i18n="clients.workbuddy">WorkBuddy 桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/grok-build.svg" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">Grok Build / Cursor</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/claude.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">Claude Desktop</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/codex.svg" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">Codex CLI</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/codex.svg" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.codexIde">Codex IDE 扩展</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/doubao-work.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.doubao">豆包工作</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/qwen-work.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.qwen">千问办公桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/deepseek-harness.svg" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">DeepSeek Harness</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/kimi.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.kimi">Kimi Code 桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/minimax-code.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.minimax">MiniMax Code 桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/antigravity.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.antigravity">谷歌 Antigravity</span><span class="client-note" data-i18n="clients.antigravityNote">桌面 App、IDE、命令行</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/vscode-copilot.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">VS Code + GitHub Copilot</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/claude.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">Claude Code</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/gemini.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">Gemini CLI</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/trae.png" width="28" height="28" alt="" aria-hidden="true"><span class="client-name">TRAE</span><span class="client-note" data-i18n="clients.traeNote">运行环境选 Local</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
+          <li class="client"><i class="status-dot status-ok" aria-hidden="true"></i><img class="client-icon" src="assets/clients/workbuddy.svg" width="28" height="28" alt="" aria-hidden="true"><span class="client-name" data-i18n="clients.workbuddy">WorkBuddy 桌面端</span><span class="sr-only" data-i18n="clients.supported">确认支持</span></li>
           <!-- /COPY: client-list -->
         </ul>
 

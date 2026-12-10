@@ -588,7 +588,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .client-grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .client {
-  display: grid; grid-template-columns: 12px 1fr; column-gap: 12px; align-items: center;
+  display: grid; grid-template-columns: 12px 28px 1fr; column-gap: 12px; align-items: center;
   padding: 18px 20px; border-radius: 14px;
   border: 1px solid var(--border);
   background: rgba(8, 26, 56, 0.55);
@@ -596,9 +596,20 @@ ul, ol { margin: 0; padding: 0; }
 }
 .client:hover { border-color: var(--teal-line); background: rgba(10, 33, 71, 0.7); }
 .client .status-dot { grid-row: 1 / span 2; }
+/* 官方客户端图标：外层 28px 统一浅色小圆角底衬，图形 22px（底衬解决深色图标/随系统变色 SVG 在深色卡片上的可读性） */
+.client-icon {
+  grid-row: 1 / span 2;
+  box-sizing: border-box;
+  width: 28px; height: 28px; padding: 3px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #f3f6fb;
+  /* codex.svg / deepseek-harness.svg 会随 prefers-color-scheme 变色；固定为亮色版本，保证在浅色底衬上始终是深色图形 */
+  color-scheme: light;
+}
 .client-name { font-weight: 600; font-size: 16px; }
 .client-note {
-  grid-column: 2;
+  grid-column: 3;
   font-size: 13px; color: var(--muted); margin-top: 2px;
 }
 
