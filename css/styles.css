@@ -926,13 +926,6 @@ html.i18n-pending body { visibility: hidden; }
 .gh-link:hover { border-color: var(--teal-line); background: var(--teal-soft); }
 .gh-icon { width: 17px; height: 17px; flex: none; }
 .ext-icon { width: 13px; height: 13px; color: var(--muted); flex: none; }
-.gh-lock {
-  display: inline-grid; place-items: center;
-  width: 18px; height: 18px; border-radius: 50%;
-  color: var(--amber); background: var(--amber-soft);
-  margin-left: -2px;
-}
-.gh-lock svg { width: 11px; height: 11px; }
 
 .dl-placeholder {
   display: inline-flex; align-items: center; gap: 8px;

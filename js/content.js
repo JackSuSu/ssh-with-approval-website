@@ -35,7 +35,6 @@ window.SWA_CONTENT = {
     'nav.download': '下载',
 
     /* ===== 标注（文案） ===== */
-    'label.githubPrivate': '私有仓库，外部暂时无法打开',
     'label.downloadTbd': '待定 · npm 包尚未发布',
 
     /* ===== 2. 首屏（文案） ===== */
@@ -206,7 +205,6 @@ window.SWA_CONTENT = {
     'nav.github': 'GitHub',
     'nav.download': 'Download',
 
-    'label.githubPrivate': 'Private repository, not accessible to the public yet',
     'label.downloadTbd': 'To be announced · npm package not published yet',
 
     'hero.headline': 'Manage your servers in plain language.<br>Approve before it runs.',
