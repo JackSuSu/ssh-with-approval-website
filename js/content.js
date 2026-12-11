@@ -35,17 +35,17 @@ window.SWA_CONTENT = {
     'nav.download': '下载',
 
     /* ===== 标注（文案） ===== */
-    'label.downloadTbd': '待定 · npm 包尚未发布',
+    'label.downloadTbd': '去 GitHub 下载安装',
 
     /* ===== 2. 首屏（文案） ===== */
-    'hero.headline': '用平常的话管理服务器，<br>运行之前，先经你批准。',
+    'hero.headline': '说人话，拿结果',
     'hero.sub': 'SSH with Approval 是一个装在你电脑上的本地 MCP 服务。你在常用的 AI 客户端里说出想做什么，它把需求变成 Linux 命令，通过 SSH 在服务器上执行，再用大白话告诉你结果。会修改或删除东西的命令，要你点头之后才会运行。',
     'hero.btnPrimary': '了解工作原理',
     'hero.btnSecondary': '查看支持的客户端',
     'hero.visualAlt': '官方封面中的审批卡片：终端窗口显示 systemctl restart nginx，下方提示 Approval required（This command will modify system state.），并有一个 Approve 按钮。', // 补充（图片替代文本）
 
     /* ===== 3. 它是什么（文案） ===== */
-    'what.title': '说人话，拿结果',
+    'what.title': '用平常的话管理服务器，<br>运行之前，先经你批准。',
     'what.body': '你不需要记住命令，也不用盯着一屏输出。像和同事聊天一样说出需求，AI 负责把它变成命令、执行，再把结果整理成你看得懂的话。它没有固定场景，你想让服务器做什么，都可以直接说。',
     'what.exampleTitle': '对话示例', // 补充（取自文案小标题「对话示例 / Example」）
     'what.userRole': '用户',
@@ -178,7 +178,7 @@ window.SWA_CONTENT = {
     'faq.q6': '支持哪些 AI 客户端？',
     'faq.a6': '见上方“支持的客户端”。',
     'faq.q7': '现在能下载吗？',
-    'faq.a7': 'npm 包尚未发布，下载入口待定。',
+    'faq.a7': '可以，去 GitHub 下载安装。',
 
     /* ===== 12. 页脚（文案） ===== */
     'footer.copyright': '© 2026 SSH with Approval'
@@ -205,15 +205,15 @@ window.SWA_CONTENT = {
     'nav.github': 'GitHub',
     'nav.download': 'Download',
 
-    'label.downloadTbd': 'To be announced · npm package not published yet',
+    'label.downloadTbd': 'Download and install from GitHub',
 
-    'hero.headline': 'Manage your servers in plain language.<br>Approve before it runs.',
+    'hero.headline': 'Ask in plain words, get a plain answer',
     'hero.sub': 'SSH with Approval is a local MCP server that runs on your own computer. Tell the AI client you already use what you want, and it turns your request into Linux commands, runs them on your server over SSH, and replies in plain language. Anything that changes or deletes something waits for your yes.',
     'hero.btnPrimary': 'See how it works',
     'hero.btnSecondary': 'See supported clients',
     'hero.visualAlt': 'Approval card from the official cover: a terminal window shows systemctl restart nginx, with an “Approval required” notice (This command will modify system state.) and an Approve button below.',
 
-    'what.title': 'Ask in plain words, get a plain answer',
+    'what.title': '<span class="nw">Manage your servers</span> <span class="nw">in plain language.</span><br>Approve before it runs.',
     'what.body': 'You don\'t need to remember commands or read through a screen of output. Say what you need the way you\'d ask a colleague. The AI turns it into commands, runs them, and sums up the result in words you understand. There is no fixed set of scenarios. Whatever you want from your server, just ask.',
     'what.exampleTitle': 'Example conversation',
     'what.userRole': 'You',
@@ -335,7 +335,7 @@ window.SWA_CONTENT = {
     'faq.q6': 'Which AI clients are supported?',
     'faq.a6': 'See "Supported clients" above.',
     'faq.q7': 'Can I download it now?',
-    'faq.a7': 'The npm package hasn\'t been published yet. The download link is to be announced.',
+    'faq.a7': 'Yes. Download and install it from GitHub.',
 
     'footer.copyright': '© 2026 SSH with Approval'
   }
