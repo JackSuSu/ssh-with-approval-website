@@ -12,8 +12,13 @@
 window.SWA_CONTENT = {
   zh: {
     /* ===== 页面元信息 ===== */
-    'meta.title': 'SSH with Approval — Approve before it runs', // 品牌
-    'meta.description': 'SSH with Approval 是一个装在你电脑上的本地 MCP 服务。你在常用的 AI 客户端里说出想做什么，它把需求变成 Linux 命令，通过 SSH 在服务器上执行，再用大白话告诉你结果。', // 文案（首屏副标题前半）
+    'meta.title': 'SSH with Approval：本地 MCP 服务，通过 SSH 管理服务器，执行前审批', // SEO 方案 3.1
+    'meta.description': 'SSH with Approval 是运行在你电脑上的本地 Node MCP 服务（stdio）。在你常用的 AI 客户端里用平常的话提需求，它通过 SSH 在 Linux 服务器上执行命令，再用大白话回复结果；会改动的命令先经你批准，每次执行都记录审计日志。', // SEO 方案 3.2
+    'meta.ogTitle': 'SSH with Approval：用平常的话管理服务器，运行之前，先经你批准', // SEO 方案 3.3 / 4.6
+    'meta.ogDescription': '本地 Node MCP 服务：在常用 AI 客户端里用平常的话提需求，通过 SSH 在 Linux 服务器上执行；会改动的命令先经你批准，每次执行都有审计日志。', // SEO 方案 3.3 / 4.6
+    'meta.ogImageAlt': 'SSH with Approval 官方封面：左侧是产品名，右侧是一张审批卡片，终端里显示 systemctl restart nginx，下方提示 Approval required 和 Approve 按钮。', // SEO 方案 3.3
+    'meta.ogLocale': 'zh_CN',
+    'meta.ogLocaleAlt': 'en_US',
 
     /* ===== 通用 / 无障碍（补充） ===== */
     'a11y.skip': '跳到正文',
@@ -185,8 +190,13 @@ window.SWA_CONTENT = {
   },
 
   en: {
-    'meta.title': 'SSH with Approval — Approve before it runs',
-    'meta.description': 'SSH with Approval is a local MCP server that runs on your own computer. Tell the AI client you already use what you want, and it turns your request into Linux commands, runs them on your server over SSH, and replies in plain language.',
+    'meta.title': 'SSH with Approval – Local MCP Server for SSH, Approve First', // SEO plan 3.1
+    'meta.description': 'A local Node MCP server that lets your AI client manage Linux servers over SSH. Read-only commands run; changes wait for your approval. Every run is logged.', // SEO plan 3.2
+    'meta.ogTitle': 'SSH with Approval: Manage your servers in plain language. Approve before it runs.', // SEO plan 3.3 / 4.6
+    'meta.ogDescription': 'A local MCP server for your AI client. Ask in plain language, run commands on your Linux server over SSH, and approve changes before they run. Every run is logged.', // SEO plan 3.3 / 4.6
+    'meta.ogImageAlt': 'SSH with Approval official cover: the product name on the left and an approval card on the right, showing systemctl restart nginx in a terminal with an Approval required notice and an Approve button.', // SEO plan 3.3
+    'meta.ogLocale': 'en_US',
+    'meta.ogLocaleAlt': 'zh_CN',
 
     'a11y.skip': 'Skip to content',
     'a11y.home': 'SSH with Approval home',

@@ -31,6 +31,20 @@
     if (title) document.title = title;
     var desc = document.querySelector('meta[name="description"]');
     if (desc && t('meta.description')) desc.setAttribute('content', t('meta.description'));
+    // 分享卡片标签跟随语言（只影响执行 JS 的浏览器；社交平台抓取通常只看静态 HTML 里的中文标签）
+    [
+      ['meta[property="og:title"]', 'meta.ogTitle'],
+      ['meta[name="twitter:title"]', 'meta.ogTitle'],
+      ['meta[property="og:description"]', 'meta.ogDescription'],
+      ['meta[name="twitter:description"]', 'meta.ogDescription'],
+      ['meta[property="og:image:alt"]', 'meta.ogImageAlt'],
+      ['meta[property="og:locale"]', 'meta.ogLocale'],
+      ['meta[property="og:locale:alternate"]', 'meta.ogLocaleAlt']
+    ].forEach(function (pair) {
+      var el = document.querySelector(pair[0]);
+      var v = t(pair[1]);
+      if (el && v) el.setAttribute('content', v);
+    });
 
     document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === currentLang));
